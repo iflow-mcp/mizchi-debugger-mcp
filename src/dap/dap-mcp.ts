@@ -44,8 +44,7 @@ const sourceMapTools = createSourceMapTools(sessionManager, sourceMapManager);
 server.registerTools([...sessionTools, ...breakpointTools, ...executionTools, ...debuggingTools, ...exceptionTools, ...watchTools, ...sourceMapTools]);
 
 // Start server if run directly
-if (import.meta.url === `file://${process.argv[1]}`) {
-  server.start().catch(console.error);
-}
+// Always start the server when this file is executed
+server.start().catch(console.error);
 
 export { server as dapMcpServer };
